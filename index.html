@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Precision Lighting Using A-Frame</title>
+</head>
+
+<body>
+<a-scene shadow="type: pcfsoft">
+
+    <!-- ASSETS -->
+    <a-assets>
+        <img id="floor" src="assets/floor-1024.jpg">
+
+        <a-asset-item id="tl" src="assets/traffic-light/traffic-light.gltf"></a-asset-item>
+        <a-asset-item id="ssl" src="assets/suburban-street-lamp/suburban-street-lamp.gltf"></a-asset-item>
+    </a-assets>
+
+    <!-- Base Lighting -->
+    <a-entity light="type: ambient; intensity: 0.2"></a-entity>
+    <a-entity light="type: directional; intensity: 0.2" position="-0.5 1 1"></a-entity>
+
+    <!-- Sky -->
+    <a-sky color="#212121"></a-sky>
+
+    <!-- Ground -->
+    <a-plane src="#floor"
+             rotation="-90 0 0"
+             width="10" height="10"
+             repeat="4 4"
+             shadow="receive: true">
+    </a-plane>
+
+    <!-- Camera -->
+    <a-entity position="0 2 6" rotation="-10 0 0">
+        <a-camera></a-camera>
+    </a-entity>
+
+    <!-- Traffic Light Model -->
+    <a-entity id="traffic" gltf-model="#tl"
+              position="-1 0.1 0"
+              scale="0.7 0.7 0.7"
+              shadow="cast: true">
+    </a-entity>
+
+    <!-- Street Lamp Model -->
+    <a-entity id="lamp" gltf-model="#ssl"
+              position="2 1.2 0"
+              rotation="0 180 0"
+              shadow="cast: true">
+    </a-entity>
+
+
+    <!--  RED LIGHT for Traffic Light -->
+    <a-entity id="red-light"
+              position="-0.642 1.710 0.144"
+              light="type: point;
+                     color: #CC0000;
+                     intensity: 4;
+                     distance: 0.2"
+              shadow="cast: true">
+    </a-entity>
+
+
+    <!--YELLOW LIGHT for Lamp Bulb -->
+    <a-entity id="light-bulb"
+              position="0.9631 2.0021 0.00166"
+              light="type: point;
+                     color: #FFCC00;
+                     intensity: 4;
+                     distance: 2;
+                     decay: 2"
+              shadow="cast: true">
+    </a-entity>
+
+    <!-- SPOTLIGHT (LIGHT CONE) -->
+    <a-entity id="light-cone"
+              position="0.97107 1.55284 0.0224"
+              rotation="-90 0 0"
+              light="type: spot;
+                     color: #FFCC00;
+                     intensity: 2;
+                     angle: 45;
+                     penumbra: 0.3;
+                     distance: 0;
+                     decay: 2"
+              shadow="cast: true">
+    </a-entity>
+
+</a-scene>
+</body>
+</html>
